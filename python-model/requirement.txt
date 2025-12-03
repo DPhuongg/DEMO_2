@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+torch
+transformers
+
+# uvicorn model_service:app --port 9000 --reload

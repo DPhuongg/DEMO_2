@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <title>Kiểm chứng tin tức bằng AI</title>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow p-6 mb-6">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+          <div class="text-2xl font-bold text-blue-600">
+            <img src="logo.jpg" class="inline-block w-[60px] h-[60px]" />
+            <span>AI News Detector</span>
+          </div>
+          <div class="text-lg font-semibold">
+              ĐỒ ÁN TỐT NGHIỆP
+          </div>
+      </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="max-w-5xl mx-auto grid grid-cols-2 gap-6 mt-[90px]  ">
+
+      <!-- LEFT SECTION -->
+      <div class="space-y-4">
+          
+          <h2 class="text-2xl font-semibold">Đánh giá độ tin cậy bài viết</h2>
+
+          <textarea id="inputText"
+              class="w-full h-[250px] p-4 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-0 outline-none placeholder-gray-400"
+              placeholder="Nhập nội dung cần kiểm chứng..."
+              spellcheck="false"></textarea>
+
+          <div class="flex gap-4">
+              <button id="btn-check"
+                  class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+                  Phân tích
+              </button>
+
+              <button id="btn-reset"
+                  class="bg-gray-300 px-6 py-2 rounded-lg hover:bg-gray-400 transition">
+                  Reset
+              </button>
+          </div>
+      </div>
+
+      <!-- RIGHT SECTION (RESULT) -->
+      <div id="result-box" class="p-6 bg-white shadow rounded-xl space-y-8">
+
+          <!-- FINAL -->
+          <div>
+              <h3 class="text-xl font-semibold mb-2">Kết quả cuối:</h3>
+              <span id="final-label" class="text-2xl font-bold"></span>
+              <span id="final-confidence" class="text-600"></span>
+          </div>
+
+          <!-- MODEL A -->
+          <div>
+              <h4 class="font-semibold mb-2">Model- SV 150</h4>
+              <div class="flex justify-between text-sm font-medium mb-1">
+                  <span id="A-real-label" class="text-green-600">REAL (0%)</span>
+                  <span id="A-fake-label" class="text-red-600">FAKE (0%)</span>
+              </div>
+              <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden flex">
+                  <div id="A-real-bar" class="bg-green-500 h-4"></div>
+                  <div id="A-fake-bar" class="bg-red-500 h-4"></div>
+              </div>
+          </div>
+
+          <!-- MODEL B -->
+          <div>
+              <h4 class="font-semibold mb-2">Model- SV 123</h4>
+              <div class="flex justify-between text-sm font-medium mb-1">
+                  <span id="B-real-label" class="text-green-600">REAL (0%)</span>
+                  <span id="B-fake-label" class="text-red-600">FAKE (0%)</span>
+              </div>
+              <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden flex">
+                  <div id="B-real-bar" class="bg-green-500 h-4"></div>
+                  <div id="B-fake-bar" class="bg-red-500 h-4"></div>
+              </div>
+          </div>
+
+          <!-- SOFT VOTING -->
+          <div class="space-y-1">
+              <h4 class="font-semibold mb-1">Soft Voting trung bình:</h4>
+              <p><b>Fake:</b> <span id="sv-fake">0</span></p>
+              <p><b>Real:</b> <span id="sv-real">0</span></p>
+          </div>
+
+      </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
